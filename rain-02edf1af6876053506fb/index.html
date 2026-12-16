@@ -1,10 +1,15 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>猫掌柜的茶馆 · 好友试玩</title>
 <style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#30454b,#101c28 77%);color:#fff1d4;text-align:center;display:grid;place-items:center;min-height:100vh;font:16px 'Songti SC',serif}form{width:min(88vw,340px);padding:36px 0}svg{width:94px}h1{font-size:28px;letter-spacing:.12em;margin:16px 0 10px}p{color:#d5c5a8;font-size:14px;letter-spacing:3px;margin:0 0 32px}input,button{width:100%;padding:14px;border-radius:12px;font:16px system-ui;border:1px solid #d5bc8866}input{color:white;background:#13212d;user-select:text}button{background:#efcf95;color:#272118;margin:12px 0 18px;cursor:pointer}output{font:14px/1.65 system-ui;color:#d3dedd}</style>
-<form><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#efd7a8"/><path fill="#1e303a" d="M19 77Q14 65 24 51L24 24 41 39Q48 37 56 39L74 24 73 52Q85 70 71 84Q49 100 19 77"/><path stroke="#efd7a8" stroke-width="2" fill="none" d="M30 60q6 6 12 0m13 0q6 6 12 0M45 68l4 3 4-3"/></svg><h1>猫掌柜的茶馆</h1><p>三章故事 · 好友试玩</p><input type="password" aria-label="试玩密码" placeholder="输入试玩密码" required autocapitalize="none" spellcheck="false"><button>推门入馆</button><output aria-live="polite">手机建议横屏，戴耳机听雨。</output></form>
+<form><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#efd7a8"/><path fill="#1e303a" d="M19 77Q14 65 24 51L24 24 41 39Q48 37 56 39L74 24 73 52Q85 70 71 84Q49 100 19 77"/><path stroke="#efd7a8" stroke-width="2" fill="none" d="M30 60q6 6 12 0m13 0q6 6 12 0M45 68l4 3 4-3"/></svg><h1>猫掌柜的茶馆</h1><p>三章故事 · 好友试玩</p><input type="password" aria-label="试玩密码" placeholder="输入试玩密码" required autocapitalize="none" spellcheck="false"><button disabled>正在载入三章故事…</button><output aria-live="polite">首次加载请稍候，手机建议横屏。</output></form>
 <script>
 const form=document.querySelector('form'),out=form.querySelector('output'),btn=form.querySelector('button')
+let ready=false
+document.addEventListener('DOMContentLoaded',()=>{
+if(document.querySelector('#sealed')?.textContent.length!==6550476){out.textContent='文件下载不完整，请刷新页面重试。';return}
+ready=true;btn.disabled=false;btn.textContent='推门入馆';out.textContent='手机建议横屏，戴耳机听雨。'
+})
 form.onsubmit=async e=>{
-e.preventDefault()
+e.preventDefault();if(!ready)return
 if(!crypto.subtle||!window.WebGL2RenderingContext){out.textContent='请用新版 Safari 或 Chrome 打开链接。';return}
 btn.disabled=true;out.textContent='正在开门…'
 try{
